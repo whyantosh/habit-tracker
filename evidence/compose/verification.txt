@@ -1,0 +1,129 @@
+﻿**********************
+Начало записи сценария Windows PowerShell
+Время начала: 20261226024748
+Имя пользователя: DESKTOP-6EVC500\konst
+Запуск от имени пользователя: DESKTOP-6EVC500\konst
+Имя конфигурации: 
+Компьютер: DESKTOP-6EVC500 (Microsoft Windows NT 10.0.26300.0)
+Ведущее приложение: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+ИД процесса: 20056
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Транскрибирование запущено, выходной файл evidence/compose/verification.txt
+PS C:\Users\konst\Documents\ChatGPT\Антон\habit-tracker> docker compose ps
+
+PS C:\Users\konst\Documents\ChatGPT\Антон\habit-tracker> $habit = Invoke-RestMethod -Method Post -Uri $api `
+  -ContentType 'application/json' `
+  -Body '{"name":"Read 10 pages","completedToday":false}'
+PS C:\Users\konst\Documents\ChatGPT\Антон\habit-tracker> $habit
+
+id name          completedToday
+-- ----          --------------
+ 2 Read 10 pages          False
+
+
+PS C:\Users\konst\Documents\ChatGPT\Антон\habit-tracker> $habitUrl = "$api/$($habit.id)"
+PS C:\Users\konst\Documents\ChatGPT\Антон\habit-tracker> Invoke-RestMethod -Method Put -Uri $habitUrl `
+  -ContentType 'application/json' `
+  -Body '{"name":"Read 15 pages","completedToday":true}'
+
+id name          completedToday
+-- ----          --------------
+ 2 Read 15 pages           True
+
+
+PS C:\Users\konst\Documents\ChatGPT\Антон\habit-tracker> Invoke-RestMethod -Uri $habitUrldocker compose down
+>> TerminatingError(Invoke-RestMethod): "Не удается проверить аргумент для параметра "Uri". Аргумент пустой или имеет значение NULL. Укажите непустой аргумент, не имеющий значение NULL, после чего повторите выполнение команды."
+Invoke-RestMethod : Не удается проверить аргумент для параметра "Uri". Аргумент пустой или имеет значение NULL. Укажите 
+непустой аргумент, не имеющий значение NULL, после чего повторите выполнение команды.
+строка:1 знак:24
++ Invoke-RestMethod -Uri $habitUrldocker compose down
++                        ~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Invoke-RestMethod], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,Microsoft.PowerShell.Commands.InvokeRestMethodCommand
+Invoke-RestMethod : Не удается проверить аргумент для параметра "Uri". Аргумент пустой или имеет значение NULL. Укажите
+ непустой аргумент, не имеющий значение NULL, после чего повторите выполнение команды.
+строка:1 знак:24
++ Invoke-RestMethod -Uri $habitUrldocker compose down
++                        ~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Invoke-RestMethod], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,Microsoft.PowerShell.Commands.InvokeRestMethodCommand
+
+PS C:\Users\konst\Documents\ChatGPT\Антон\habit-tracker> docker compose up -d --wait
+
+PS C:\Users\konst\Documents\ChatGPT\Антон\habit-tracker> docker compose ps
+
+PS C:\Users\konst\Documents\ChatGPT\Антон\habit-tracker> Invoke-RestMethod -Uri $habitUrl
+
+id name          completedToday
+-- ----          --------------
+ 2 Read 15 pages           True
+
+
+PS C:\Users\konst\Documents\ChatGPT\Антон\habit-tracker> docker compose logs --tail 50 api db
+
+PS C:\Users\konst\Documents\ChatGPT\Антон\habit-tracker> docker compose down
+
+PS C:\Users\konst\Documents\ChatGPT\Антон\habit-tracker> docker compose up -d --wait
+
+PS C:\Users\konst\Documents\ChatGPT\Антон\habit-tracker> docker compose ps
+
+PS C:\Users\konst\Documents\ChatGPT\Антон\habit-tracker> Invoke-RestMethod -Uri $habitUrl
+
+id name          completedToday
+-- ----          --------------
+ 2 Read 15 pages           True
+
+
+PS C:\Users\konst\Documents\ChatGPT\Антон\habit-tracker> docker compose logs --tail 50 api db
+
+PS C:\Users\konst\Documents\ChatGPT\Антон\habit-tracker> (Invoke-WebRequest -Method Delete -Uri $habitUrl).StatusCode
+Предупреждение безопасности: риск выполнения сценария
+Invoke-WebRequest анализирует содержимое веб-страницы. При анализе страницы может выполняться код сценария на веб-странице.
+      РЕКОМЕНДУЕМОЕ ДЕЙСТВИЕ:
+      Используйте параметр -UseBasicParsing, чтобы предотвратить выполнение кода сценария.
+
+      Продолжить?
+Да - &Y  Да для всех - &A  Нет - &N  Нет для всех - &L  Приостановить - &S
+N
+>> TerminatingError(Invoke-WebRequest): "Операция отменена из-за проблем с безопасностью. Используйте параметр -UseBasicParsing для безопасного анализа HTML без выполнения сценария."
+Invoke-WebRequest : Операция отменена из-за проблем с безопасностью. Используйте параметр -UseBasicParsing для безопасно
+го анализа HTML без выполнения сценария.
+строка:1 знак:2
++ (Invoke-WebRequest -Method Delete -Uri $habitUrl).StatusCode
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : Ошибка безопасности: (http://localhost:8080/habits/2:Uri) [Invoke-WebRequest], InvalidOper
+ationException
+    + FullyQualifiedErrorId : WebCmdletIEParsingDeclined,Microsoft.PowerShell.Commands.InvokeWebRequestCommand
+Invoke-WebRequest : Операция отменена из-за проблем с безопасностью. Используйте параметр -UseBasicParsing для безопасн
+ого анализа HTML без выполнения сценария.
+строка:1 знак:2
++ (Invoke-WebRequest -Method Delete -Uri $habitUrl).StatusCode
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : Ошибка безопасности: (http://localhost:8080/habits/2:Uri) [Invoke-WebRequest], InvalidOp
+   erationException
+    + FullyQualifiedErrorId : WebCmdletIEParsingDeclined,Microsoft.PowerShell.Commands.InvokeWebRequestCommand
+
+PS C:\Users\konst\Documents\ChatGPT\Антон\habit-tracker> Invoke-RestMethod -Uri $api | ConvertTo-Json -Depth 4
+{
+    "value":  [
+                  {
+                      "id":  1,
+                      "name":  "Read 10 pages",
+                      "completedToday":  false
+                  }
+              ],
+    "Count":  1
+}
+PS C:\Users\konst\Documents\ChatGPT\Антон\habit-tracker> Stop-Transcript
+**********************
+Конец записи протокола Windows PowerShell
+Время окончания: 20261226025033
+**********************
