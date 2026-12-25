@@ -75,16 +75,6 @@ docker logs habit-tracker
 
 ```
 
-
-
-\### Результаты проверки
-
-
-
-\- \[Список контейнеров](evidence/docker-ps.txt)
-
-\- \[Ответ API](evidence/habits.txt)
-
 \- \[Логи контейнера](evidence/docker-logs.txt)
 
 
