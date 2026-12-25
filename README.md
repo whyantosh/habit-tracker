@@ -17,7 +17,7 @@ GET /habits возвращает демонстрационный список �
 
 
 
-\### Сборка Docker-образа
+### Сборка Docker-образа
 
 
 
@@ -29,7 +29,7 @@ docker build -t habit-tracker .
 
 
 
-\### Запуск контейнера
+### Запуск контейнера
 
 
 
@@ -41,7 +41,7 @@ docker run -d --name habit-tracker -p 8080:8080 habit-tracker
 
 
 
-\### Проверка работающего контейнера
+### Проверка работающего контейнера
 
 
 
@@ -53,7 +53,7 @@ docker ps
 
 
 
-\### Проверка API
+### Проверка API
 
 
 
@@ -65,7 +65,7 @@ curl.exe http://localhost:8080/habits
 
 
 
-\### Просмотр логов
+### Просмотр логов
 
 
 
@@ -74,8 +74,3 @@ curl.exe http://localhost:8080/habits
 docker logs habit-tracker
 
 ```
-
-\- \[Логи контейнера](evidence/docker-logs.txt)
-
-
-
