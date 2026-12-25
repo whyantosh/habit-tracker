@@ -7,7 +7,7 @@ The application helps users build healthy routines.
 
 
 
-\## Контрольная точка. Контейнер
+## Контрольная точка. Контейнер
 
 
 
