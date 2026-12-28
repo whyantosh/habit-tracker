@@ -1,2 +1,2 @@
-﻿CONTAINER ID   IMAGE               COMMAND                  CREATED         STATUS         PORTS                                         NAMES
-2d0f8797e698   habit-tracker:kt2   "dotnet HabitTrackerтАж"   6 minutes ago   Up 6 minutes   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp   habit-tracker-kt2
+CONTAINER ID   IMAGE               COMMAND                  CREATED         STATUS         PORTS                      NAMES
+93d42add8071   habit-tracker:kt3   "java -cp classes:li…"   3 seconds ago   Up 2 seconds   127.0.0.1:8083->8080/tcp   habit-kt3
