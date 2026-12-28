@@ -1,0 +1,82 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Habit Tracker" id="tracker">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="800">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="context" parent="1" vertex="1" value="1. Context — кто пользуется трекером" style="text;align=left;fontSize=20;fontStyle=1;strokeColor=none;fillColor=none;whiteSpace=wrap;html=0;verticalAlign=middle;">
+          <mxGeometry x="40" y="20" width="900" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="person" parent="1" vertex="1" value="Пользователь" style="rounded=0;align=center;fontSize=16;fillColor=#ffffff;strokeColor=#555555;whiteSpace=wrap;html=0;verticalAlign=middle;">
+          <mxGeometry x="130" y="80" width="230" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="tracker" parent="1" vertex="1" value="Habit Tracker&#xa;Список привычек" style="rounded=0;align=center;fontSize=16;fillColor=#dae8fc;strokeColor=#6c8ebf;whiteSpace=wrap;html=0;verticalAlign=middle;">
+          <mxGeometry x="740" y="80" width="230" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="person-tracker" edge="1" parent="1" source="person" target="tracker" value="Добавляет привычки и отмечает выполнение" style="endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="containers" parent="1" vertex="1" value="2. Container — как связаны сервисы" style="text;align=left;fontSize=20;fontStyle=1;strokeColor=none;fillColor=none;whiteSpace=wrap;html=0;verticalAlign=middle;">
+          <mxGeometry x="40" y="200" width="900" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="client" parent="1" vertex="1" value="Клиент&#xa;curl" style="rounded=0;align=center;fontSize=16;fillColor=#ffffff;strokeColor=#555555;whiteSpace=wrap;html=0;verticalAlign=middle;">
+          <mxGeometry x="50" y="260" width="180" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="gateway" parent="1" vertex="1" value="NGINX&#xa;API Gateway" style="rounded=0;align=center;fontSize=16;fillColor=#ffffff;strokeColor=#555555;whiteSpace=wrap;html=0;verticalAlign=middle;">
+          <mxGeometry x="430" y="260" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="client-gateway" edge="1" parent="1" source="client" target="gateway" value="HTTP :8080" style="endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="advice" parent="1" vertex="1" value="advice&#xa;Даёт подсказку" style="rounded=0;align=center;fontSize=16;fillColor=#dae8fc;strokeColor=#6c8ebf;whiteSpace=wrap;html=0;verticalAlign=middle;">
+          <mxGeometry x="50" y="440" width="180" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="progress" parent="1" vertex="1" value="progress&#xa;Считает прогресс" style="rounded=0;align=center;fontSize=16;fillColor=#dae8fc;strokeColor=#6c8ebf;whiteSpace=wrap;html=0;verticalAlign=middle;">
+          <mxGeometry x="440" y="440" width="180" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="habits" parent="1" vertex="1" value="habits&#xa;Ведёт список" style="rounded=0;align=center;fontSize=16;fillColor=#dae8fc;strokeColor=#6c8ebf;whiteSpace=wrap;html=0;verticalAlign=middle;">
+          <mxGeometry x="770" y="440" width="150" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="db" parent="1" vertex="1" value="PostgreSQL&#xa;db_data" style="rounded=0;align=center;fontSize=16;fillColor=#d5e8d4;strokeColor=#82b366;whiteSpace=wrap;html=0;verticalAlign=middle;">
+          <mxGeometry x="960" y="440" width="120" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="gateway-advice" edge="1" parent="1" source="gateway" target="advice" value="/advice" style="endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=0;exitY=0.75;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="320" y="320"/><mxPoint x="320" y="380"/><mxPoint x="140" y="380"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="gateway-progress" edge="1" parent="1" source="gateway" target="progress" value="/progress" style="endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="gateway-habits" edge="1" parent="1" source="gateway" target="habits" value="/habits" style="endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="845" y="300"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="advice-progress" edge="1" parent="1" source="advice" target="progress" value="GET /progress" style="endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="progress-habits" edge="1" parent="1" source="progress" target="habits" value="GET /habits" style="endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="habits-db" edge="1" parent="1" source="habits" target="db" value="SQL" style="endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="components" parent="1" vertex="1" value="3. Component — что внутри habits" style="text;align=left;fontSize=20;fontStyle=1;strokeColor=none;fillColor=none;whiteSpace=wrap;html=0;verticalAlign=middle;">
+          <mxGeometry x="40" y="580" width="900" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="routes" parent="1" vertex="1" value="Javalin&#xa;Маршруты /habits" style="rounded=0;align=center;fontSize=16;fillColor=#ffffff;strokeColor=#555555;whiteSpace=wrap;html=0;verticalAlign=middle;">
+          <mxGeometry x="50" y="650" width="220" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="main" parent="1" vertex="1" value="Main&#xa;Проверка данных" style="rounded=0;align=center;fontSize=16;fillColor=#ffffff;strokeColor=#555555;whiteSpace=wrap;html=0;verticalAlign=middle;">
+          <mxGeometry x="440" y="650" width="180" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="store" parent="1" vertex="1" value="HabitStore&#xa;Запросы к БД через JDBC" style="rounded=0;align=center;fontSize=16;fillColor=#ffffff;strokeColor=#555555;whiteSpace=wrap;html=0;verticalAlign=middle;">
+          <mxGeometry x="790" y="650" width="260" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="routes-main" edge="1" parent="1" source="routes" target="main" value="Запрос" style="endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="main-store" edge="1" parent="1" source="main" target="store" value="Вызов метода" style="endArrow=block;endFill=1;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

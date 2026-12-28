@@ -1,0 +1,126 @@
+Windows / Docker Desktop / PowerShell
+Docker Compose version v5.8.1
+Docker Engine 29.10.2
+docker compose up -d --wait --build (selected output)
+Image habit-tracker-progress Built
+Image habit-tracker-advice Built
+Image habit-tracker-gateway Built
+Image habit-tracker-habits Built
+Container habit-tracker-db-1 Healthy
+Container habit-tracker-habits-1 Started
+Container habit-tracker-progress-1 Started
+Container habit-tracker-advice-1 Started
+Container habit-tracker-gateway-1 Started
+Container habit-tracker-advice-1 Healthy
+Container habit-tracker-db-1 Healthy
+Container habit-tracker-progress-1 Healthy
+Container habit-tracker-habits-1 Healthy
+Container habit-tracker-gateway-1 Healthy
+docker compose ps
+NAME                       IMAGE                    COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+habit-tracker-advice-1     habit-tracker-advice     "java -cp classes:li…"   advice     18 seconds ago   Up 13 seconds             8080/tcp
+habit-tracker-db-1         postgres:16              "docker-entrypoint.s…"   db         3 hours ago      Up 3 hours (healthy)      5432/tcp
+habit-tracker-gateway-1    habit-tracker-gateway    "/docker-entrypoint.…"   gateway    18 seconds ago   Up 13 seconds (healthy)   127.0.0.1:8080->80/tcp
+habit-tracker-habits-1     habit-tracker-habits     "java -cp classes:li…"   habits     20 seconds ago   Up 14 seconds (healthy)   8080/tcp
+habit-tracker-progress-1   habit-tracker-progress   "java -cp classes:li…"   progress   19 seconds ago   Up 14 seconds             8080/tcp
+GET /advice
+{"remaining":0,"message":"Все привычки выполнены!"}
+GET /habits
+[{"id":2,"name":"Read 10 pages","completedToday":true}]
+POST /habits
+{"id":3,"name":"Take a walk","completedToday":false}
+GET /progress
+{"total":2,"completed":1,"percent":50}
+GET /advice
+{"remaining":1,"message":"Осталось выполнить: 1. Начните с самой простой привычки."}
+PUT /habits/3
+{"id":3,"name":"Take a walk","completedToday":true}
+GET /progress
+{"total":2,"completed":2,"percent":100}
+GET /advice
+{"remaining":0,"message":"Все привычки выполнены!"}
+docker compose logs advice progress habits (selected output)
+habits-1    | GET /habits 200 OK
+habits-1    | GET /habits 200 OK
+progress-1  | GET http://habits:8080/habits -> 200
+habits-1    | POST /habits 201 Created
+habits-1    | GET /habits 200 OK
+habits-1    | GET /habits 200 OK
+habits-1    | PUT /habits/3 200 OK
+habits-1    | GET /habits 200 OK
+habits-1    | GET /habits 200 OK
+docker compose down
+Container habit-tracker-gateway-1 Stopping
+Container habit-tracker-gateway-1 Stopped
+Container habit-tracker-gateway-1 Removing
+Container habit-tracker-gateway-1 Removed
+Container habit-tracker-advice-1 Stopping
+Container habit-tracker-advice-1 Stopped
+Container habit-tracker-advice-1 Removing
+Container habit-tracker-advice-1 Removed
+Container habit-tracker-progress-1 Stopping
+Container habit-tracker-progress-1 Stopped
+Container habit-tracker-progress-1 Removing
+Container habit-tracker-progress-1 Removed
+Container habit-tracker-habits-1 Stopping
+Container habit-tracker-habits-1 Stopped
+Container habit-tracker-habits-1 Removing
+Container habit-tracker-habits-1 Removed
+Container habit-tracker-db-1 Stopping
+Container habit-tracker-db-1 Stopped
+Container habit-tracker-db-1 Removing
+Container habit-tracker-db-1 Removed
+Network habit-tracker_default Removing
+Network habit-tracker_default Removed
+docker compose up -d --wait
+Network habit-tracker_default Creating
+Network habit-tracker_default Created
+Container habit-tracker-db-1 Creating
+Container habit-tracker-db-1 Created
+Container habit-tracker-habits-1 Creating
+Container habit-tracker-habits-1 Created
+Container habit-tracker-progress-1 Creating
+Container habit-tracker-progress-1 Created
+Container habit-tracker-advice-1 Creating
+Container habit-tracker-advice-1 Created
+Container habit-tracker-gateway-1 Creating
+Container habit-tracker-gateway-1 Created
+Container habit-tracker-db-1 Starting
+Container habit-tracker-db-1 Started
+Container habit-tracker-db-1 Waiting
+Container habit-tracker-db-1 Healthy
+Container habit-tracker-habits-1 Starting
+Container habit-tracker-habits-1 Started
+Container habit-tracker-progress-1 Starting
+Container habit-tracker-progress-1 Started
+Container habit-tracker-advice-1 Starting
+Container habit-tracker-advice-1 Started
+Container habit-tracker-gateway-1 Starting
+Container habit-tracker-gateway-1 Started
+Container habit-tracker-gateway-1 Waiting
+Container habit-tracker-advice-1 Waiting
+Container habit-tracker-progress-1 Waiting
+Container habit-tracker-habits-1 Waiting
+Container habit-tracker-db-1 Waiting
+Container habit-tracker-advice-1 Healthy
+Container habit-tracker-progress-1 Healthy
+Container habit-tracker-db-1 Healthy
+Container habit-tracker-habits-1 Healthy
+Container habit-tracker-gateway-1 Healthy
+GET /habits/3
+{"id":3,"name":"Take a walk","completedToday":true}
+docker compose ps
+NAME                       IMAGE                    COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+habit-tracker-advice-1     habit-tracker-advice     "java -cp classes:li…"   advice     12 seconds ago   Up 6 seconds              8080/tcp
+habit-tracker-db-1         postgres:16              "docker-entrypoint.s…"   db         13 seconds ago   Up 11 seconds (healthy)   5432/tcp
+habit-tracker-gateway-1    habit-tracker-gateway    "/docker-entrypoint.…"   gateway    12 seconds ago   Up 4 seconds (healthy)    127.0.0.1:8080->80/tcp
+habit-tracker-habits-1     habit-tracker-habits     "java -cp classes:li…"   habits     13 seconds ago   Up 7 seconds (healthy)    8080/tcp
+habit-tracker-progress-1   habit-tracker-progress   "java -cp classes:li…"   progress   12 seconds ago   Up 6 seconds              8080/tcp
+PostgreSQL / SELECT * FROM "Habits"
+ Id |     Name      | CompletedToday
+----+---------------+----------------
+  2 | Read 10 pages | t
+  3 | Take a walk   | t
+(2 rows)
+
+PASS

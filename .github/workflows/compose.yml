@@ -1,0 +1,20 @@
+name: Compose
+on:
+  push:
+    branches: [devsecops-final]
+    paths-ignore: ['docs/**', 'evidence/**', 'README.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - name: Run scenario
+        run: bash verify.sh
+      - if: failure()
+        run: docker compose logs --tail 40
