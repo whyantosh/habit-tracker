@@ -1,13 +1,13 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM maven:3.9-eclipse-temurin-21-alpine AS build
 WORKDIR /src
-COPY HabitTracker.Api/HabitTracker.Api.csproj HabitTracker.Api/
-RUN dotnet restore HabitTracker.Api/HabitTracker.Api.csproj
-COPY HabitTracker.Api/ HabitTracker.Api/
-RUN dotnet publish HabitTracker.Api/HabitTracker.Api.csproj -c Release -o /app --no-restore
+COPY pom.xml .
+COPY src src
+RUN --mount=type=cache,target=/root/.m2 mvn -B -ntp compile dependency:copy-dependencies
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
-COPY --from=build /app .
-ENV ASPNETCORE_HTTP_URLS=http://+:8080
+COPY --from=build /src/target/classes/ classes/
+COPY --from=build /src/target/dependency/ lib/
+USER 10001
 EXPOSE 8080
-ENTRYPOINT ["dotnet", "HabitTracker.Api.dll"]
+ENTRYPOINT ["java", "-cp", "classes:lib/*", "tracker.Main"]
